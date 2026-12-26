@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- WebViewエリア: タブバーより先に配置して残りの高さを全部使う -->
+    <FrameLayout
+        android:id="@+id/webViewContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- タブバー(下部固定)。常に3スロット均等配置を維持する。 -->
+    <LinearLayout
+        android:id="@+id/tabBar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:background="@color/tab_bar_background"
+        android:elevation="8dp">
+
+        <TextView
+            android:id="@+id/tabDm"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="DM"
+            android:textSize="14sp" />
+
+        <!-- 2回続けて押したときだけ本物のInstagramアプリを開く。 -->
+        <TextView
+            android:id="@+id/btnOpenApp"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="アプリ"
+            android:textSize="14sp" />
+
+        <!-- ノート履歴の一覧を開く。既存のタブの挙動には一切影響しない独立スロット。 -->
+        <TextView
+            android:id="@+id/btnNotes"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="ノート"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+
+</LinearLayout>

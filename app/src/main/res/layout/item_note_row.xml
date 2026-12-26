@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 履歴の1行(ノート)。高さは中身に合わせて伸びる。
+     1行目: 投稿者(検索結果など、投稿者が画面から分からない一覧でのみ)
+     2行目: ♪ + 曲名・アーティスト名(曲つきノートのみ)
+     3行目: 本文
+     4行目: 投稿時刻
+
+     1つの TextView に改行で詰め込むと、行の途中で文字が重なって見えたり
+     時刻が本文に紛れたりするため、1行ずつ別の View にして空行は消す。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="10dp">
+
+    <TextView
+        android:id="@+id/noteRowAuthor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/note_sub_text"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/noteRowMusicLine"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/noteRowMusic"
+            android:layout_width="22dp"
+            android:layout_height="wrap_content"
+            android:text="♪"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/noteRowMusicText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/noteRowBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:lineSpacingExtra="2dp"
+        android:textSize="15sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/noteRowTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textColor="@color/note_sub_text"
+        android:textSize="12sp" />
+
+</LinearLayout>

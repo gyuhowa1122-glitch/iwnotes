@@ -1,0 +1,187 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- ノート履歴の画面。上から「見出し(右端に小さく消去) → 検索 → 絞り込み → 一覧 →
+     見方のタブ」の順に並べる。見方のタブ(投稿者/曲/アーティスト)だけは
+     画面のいちばん下、端末のナビゲーションバーのすぐ上に置く。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- 見出しと消去。消去は誤タップを避けるため、小さく右上に置く。
+         文言はフォルダ一覧では「すべて消去」、フォルダ内では「このフォルダを消去」。 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/noteHistoryTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="ノート履歴"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/noteHistoryClear"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:padding="8dp"
+            android:text="すべて消去"
+            android:textColor="@color/note_sub_text"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+
+    <!-- 検索。いちばん上に置く。既存の検索アイコンを左に添え、
+         投稿者名・本文・曲名・アーティスト名を部分一致で絞り込む
+         (一覧/詳細どちらでも有効)。 -->
+    <EditText
+        android:id="@+id/noteSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:drawableStart="@drawable/ic_search"
+        android:drawablePadding="8dp"
+        android:hint="検索 (投稿者・本文・曲)"
+        android:imeOptions="actionSearch"
+        android:inputType="text"
+        android:maxLines="1"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:textSize="14sp" />
+
+    <!-- 期間・条件解除。検索と併用できる。 -->
+    <LinearLayout
+        android:id="@+id/noteFilterBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="2dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="2dp">
+
+        <TextView
+            android:id="@+id/filterDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:padding="6dp"
+            android:text="期間"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/filterReset"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="?attr/selectableItemBackground"
+            android:padding="6dp"
+            android:text="条件解除"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <!-- ノート一覧のときだけ出す操作のヒント。
+         「1件だけ消す」は右上の全件/フォルダ消去に無い操作なので、
+         長押しで1件だけ消できることを知らせる。 -->
+    <TextView
+        android:id="@+id/noteHistoryHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="4dp"
+        android:text="ノートを長押しで1件だけ消去できます"
+        android:textColor="@color/note_sub_text"
+        android:textSize="11sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/noteHistoryEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:text="まだノートがありません。DM の一覧や会話でノートを表示すると、ここに自動で記録されます。"
+        android:textSize="14sp" />
+
+    <!-- 一覧。行と行の境目が分かるように区切り線を入れる
+         (区切り線が無いと、前の行の時刻と次の行の曲名が続いて見えて読み違える)。 -->
+    <ListView
+        android:id="@+id/noteHistoryList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@drawable/note_row_divider"
+        android:dividerHeight="1dp" />
+
+    <!-- 見方の切り替え。画面のいちばん下(端末のナビゲーションバーの上)に置く。
+         アプリ本体の下部タブと同じ背景色を使い、上に区切り線を引いて
+         「この画面の下部バー」として見えるようにする。
+         フォルダの中(詳細)にいるときは消える。 -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@drawable/note_row_divider" />
+
+    <LinearLayout
+        android:id="@+id/noteViewTabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/tab_bar_background"
+        android:orientation="horizontal"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
+
+        <TextView
+            android:id="@+id/tabAuthors"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="投稿者"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tabSongs"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="曲"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tabArtists"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="アーティスト"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
+</LinearLayout>

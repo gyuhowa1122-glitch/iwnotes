@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ダークモード時のタブバー背景。 -->
+    <color name="tab_bar_background">#121212</color>
+
+    <!-- ノート履歴の補助テキスト(投稿時刻・検索結果の投稿者名)の色。 -->
+    <color name="note_sub_text">#B0FFFFFF</color>
+    <!-- ノート履歴の行と下部タブの区切り線の色。 -->
+    <color name="note_divider">#33FFFFFF</color>
+</resources>

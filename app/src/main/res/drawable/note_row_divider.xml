@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ノート履歴の行と下部タブの区切り線。色は colors.xml 側に持ち、
+     ダークモードでは values-night の色に切り替わる。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <size android:height="1dp" />
+    <solid android:color="@color/note_divider" />
+</shape>
